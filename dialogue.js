@@ -14,7 +14,7 @@
  function speak(items){lines=items;position=0;display()}
  function win(g){return [line('qiaoling',`成功了！你用 ${g.moves.length} 次翻動，把這張 ${g.rows} × ${g.cols} 的照片全部染紅了。每一次認真嘗試，都算數！`,'任務完成'),line('xiaoshi','太好了，這次任務完成！要不要去「我的紀錄」，看看我們剛剛走過的每一步？','擊掌慶祝'),line('luguang','回看一下你的翻動順序。你發現了什麼規律？試著用自己的話說給老師聽。','回顧線索')]}
  function event(kind,g,index){current=g;if(kind==='start'){chatIndex=0;if(!muted)speak([line('xiaoshi',`新的 ${g.rows} × ${g.cols} 任務！先選一顆棋子，看看它和哪些鄰居一起變色。慢慢來，我陪你！`,'一起出發')]);return}
- if(kind==='hint'){const row=Math.floor(index/g.cols)+1,col=index%g.cols+1;speak([line('luguang',`看看第 ${row} 行、第 ${col} 列，黃色框已經標出來了。先猜猜：按下去，哪些棋子會一起翻面？`,'觀察提示'),line('qiaoling','需要提示很正常！試完之後，把變色的棋子和剛才的猜想比一比，就有新發現。','陪你想一想')]);return}
+ if(kind==='hint'){const name=Engine.coord(index,g.rows,g.cols);speak([line('luguang',`看看 ${name}，黃色框已經標出來了。先猜猜：按下去，哪些棋子會一起翻面？`,'觀察提示'),line('qiaoling','需要提示很正常！試完之後，把變色的棋子和剛才的猜想比一比，就有新發現。','陪你想一想')]);return}
  if(muted)return;
  if(kind==='win'){speak(win(g));return}
  if(kind==='saved'){speak([line('qiaoling','這段探索保存好了！還沒全部翻紅也沒關係，下次可以從紀錄裡找新線索。','休息一下')]);return}

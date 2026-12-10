@@ -31,7 +31,7 @@ body[data-screen=history] main{padding-top:112px}body[data-screen=history]{backg
 @media(max-width:700px){body:not([data-screen=home]) .scene-navigation nav{order:3;width:100%}}
 #replay .replay-photo{width:min(100%,max(220px,calc(100svh - 460px)));margin:0 auto}
 #board .tile,#replayBoard .tile{white-space:nowrap;overflow:hidden;line-height:1.1;font-size:clamp(8px,calc(56px / var(--cols,4)),13px)}
-/* 密集棋盤（10 欄以上）：加寬棋盤、縮小間距，讓「行・列」標籤完整顯示 */
+/* 密集棋盤（10 欄以上）：加寬棋盤、縮小間距，讓座標標籤（如 A1）完整顯示 */
 #board.dense,#replayBoard.dense{gap:5px;padding:12px}
 #board.dense .tile,#replayBoard.dense .tile{font-size:9px;letter-spacing:-.02em;border-width:2px;box-shadow:0 7px 0 #10191f;padding:0}
 #play #board.dense{max-width:min(100%,480px)}
